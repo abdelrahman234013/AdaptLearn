@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pandas
+httpx
+sentence-transformers
+faiss-cpu
+torch
+transformers

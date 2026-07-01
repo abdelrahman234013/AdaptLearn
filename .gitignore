@@ -1,0 +1,35 @@
+﻿# Model weights
+*.pt
+*.safetensors
+*.bin
+saved_models/
+flan_t5_*/
+
+# Large data files
+*.csv
+*.npy
+*.index
+embeddings*
+vector_db/
+
+# Raw generated datasets
+raw_questions*.json
+
+# Books and cache
+books/
+cnxml_cache/
+
+# Training artifacts
+training_v*/
+__pycache__/
+*.pyc
+*.pyo
+
+# Archives
+*.zip
+
+# IDE / system
+.claude/
+.vscode/
+*.DS_Store
+Thumbs.db

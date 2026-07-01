@@ -1,0 +1,101 @@
+======================================================================
+  T-CQG MixOpenStax2X Dataset Summary
+======================================================================
+
+Raw questions generated : 2494
+  MCQ (calculation)     :  1777   skills: 40
+  Open-ended (visual)   :   717   skills: 15
+  Failed chunks         :    14
+
+After MixOpenStax2X (×2): 4988 training examples
+  Train : 4116
+  Val   : 272
+  Test  : 600
+
+MCQ skills covered:
+  ✓ Absolute Value
+  ✓ Addition Whole Numbers
+  ✓ Addition and Subtraction Fractions
+  ✓ Addition and Subtraction Integers
+  ✓ Addition and Subtraction Positive Decimals
+  ✓ Algebraic Solving
+  ✓ Area Circle
+  ✓ Calculations with Similar Figures
+  ✓ Choose an Equation from Given Information
+  ✓ Circumference
+  ✓ Complementary and Supplementary Angles
+  ✓ Conversion of Fraction Decimals Percents
+  ✓ Counting Methods
+  ✓ Divisibility Rules
+  ✓ Division Fractions
+  ✓ Effect of Changing Dimensions of a Shape Prportionally
+  ✓ Equivalent Fractions
+  ✓ Estimation
+  ✓ Exponents
+  ✓ Finding Percents
+  ✓ Least Common Multiple
+  ✓ Mean
+  ✓ Multiplication Fractions
+  ✓ Multiplication and Division Integers
+  ✓ Ordering Integers
+  ✓ Pattern Finding
+  ✓ Percent Discount
+  ✓ Percent Of
+  ✓ Percents
+  ✓ Perimeter of a Polygon
+  ✓ Prime Number
+  ✓ Probability of Two Distinct Events
+  ✓ Probability of a Single Event
+  ✓ Pythagorean Theorem
+  ✓ Range
+  ✓ Rounding
+  ✓ Scientific Notation
+  ✓ Subtraction Whole Numbers
+  ✓ Unit Conversion Within a System
+  ✓ Unit Rate
+
+Open-ended skills covered:
+  ✓ Angles on Parallel Lines Cut by a Transversal
+  ✓ Box and Whisker
+  ✓ Circle Graph
+  ✓ Congruence
+  ✓ Histogram as Table or Graph
+  ✓ Interior Angles Figures with More than 3 Sides
+  ✓ Interior Angles Triangle
+  ✓ Nets of 3D Figures
+  ✓ Number Line
+  ✓ Reading a Ruler or Scale
+  ✓ Scale Factor
+  ✓ Scatter Plot
+  ✓ Stem and Leaf Plot
+  ✓ Table
+  ✓ Venn Diagram
+
+Estimated fine-tuning time on RTX 3090 (FLAN-T5-Large ~770M):
+  4988 examples × 8 epochs / batch 8 = 4,984 steps
+  @ ≈ 0.12 s/step  →  ≈ 10 minutes
+
+──────────────────────────────────────────────────────────────────────
+Sample MCQ training example:
+  INPUT : Topic: Estimation
+Context: Identify Counting Numbers and Whole Numbers Learning algebra is similar to learning a language. You start with a basic vocabulary and then add to it as you go along. You need to practice often until the vocabulary becomes easy to you. The more you use t...
+  OUTPUT: Question: A student is counting whole numbers on a number line. The numbers shown are 0, 1, 2, 3, 4, and the pattern continues. Estimate which whole number is approximately halfway between 0 and 10 on the number line. Give your answer as a whole number.
+A) 5
+B) 4
+C) 6
+D) 3
+Answer...
+
+──────────────────────────────────────────────────────────────────────
+Sample open-ended training example:
+  INPUT : Topic: Reading a Ruler or Scale
+Context: 7.5 Systems of Measurement Learning Objectives By the end of this section, you will be able to: Make unit conversions in the U.S. system Use mixed units of measurement in the U.S. system Make unit conversions in the metric system Use mixed...
+  OUTPUT: Question: A student measures a pencil using a ruler. The pencil's tip lines up exactly with the 0-inch mark, and the eraser end lines up exactly halfway between the 6-inch and 7-inch marks. What is the length of the pencil? Express your answer as a decimal number in inches.
+Answe...
+
+──────────────────────────────────────────────────────────────────────
+Sample mixed pair (MCQ skill / open-ended skill):
+  MCQ  skill : Estimation
+  OE   skill : Reading a Ruler or Scale
+
+======================================================================

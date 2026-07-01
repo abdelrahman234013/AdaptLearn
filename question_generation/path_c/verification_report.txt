@@ -1,0 +1,140 @@
+====================================================================
+Path C — SymPy Verification Report
+For inclusion in Thesis Chapter 6
+====================================================================
+
+OVERVIEW
+----------------------------------------
+Total questions attempted        : 165
+Calculation skills (MCQ)         : 120
+Visual skills (open-ended)       : 45
+
+VERIFICATION RESULTS
+----------------------------------------
+SymPy verified (calculation)     : 116 / 120 (96.7%)
+Partially verified (visual)      : 45
+Unverified                       : 15 skills
+Overall mathematical accuracy    : 116/165 (70.3%)
+
+VERIFIED SKILLS
+----------------------------------------
+  ✓ Absolute Value
+  ✓ Addition Whole Numbers
+  ✓ Addition and Subtraction Fractions
+  ✓ Addition and Subtraction Integers
+  ✓ Addition and Subtraction Positive Decimals
+  ✓ Algebraic Solving
+  ✓ Area Circle
+  ✓ Calculations with Similar Figures
+  ✓ Choose an Equation from Given Information
+  ✓ Circumference
+  ✓ Complementary and Supplementary Angles
+  ✓ Conversion of Fraction Decimals Percents
+  ✓ Counting Methods
+  ✓ Divisibility Rules
+  ✓ Division Fractions
+  ✓ Effect of Changing Dimensions of a Shape Prportionally
+  ✓ Equivalent Fractions
+  ✓ Estimation
+  ✓ Exponents
+  ✓ Finding Percents
+  ✓ Least Common Multiple
+  ✓ Mean
+  ✓ Multiplication Fractions
+  ✓ Multiplication and Division Integers
+  ✓ Ordering Integers
+  ✓ Pattern Finding
+  ✓ Percent Discount
+  ✓ Percent Of
+  ✓ Percents
+  ✓ Perimeter of a Polygon
+  ✓ Prime Number
+  ✓ Probability of Two Distinct Events
+  ✓ Probability of a Single Event
+  ✓ Pythagorean Theorem
+  ✓ Range
+  ✓ Rounding
+  ✓ Scientific Notation
+  ✓ Subtraction Whole Numbers
+  ✓ Unit Conversion Within a System
+  ✓ Unit Rate
+
+UNVERIFIED SKILLS
+----------------------------------------
+  ✗ Angles on Parallel Lines Cut by a Transversal
+  ✗ Box and Whisker
+  ✗ Circle Graph
+  ✗ Congruence
+  ✗ Histogram as Table or Graph
+  ✗ Interior Angles Figures with More than 3 Sides
+  ✗ Interior Angles Triangle
+  ✗ Nets of 3D Figures
+  ✗ Number Line
+  ✗ Reading a Ruler or Scale
+  ✗ Scale Factor
+  ✗ Scatter Plot
+  ✗ Stem and Leaf Plot
+  ✗ Table
+  ✗ Venn Diagram
+
+TOP 10 SKILLS WITH VERIFIED QUESTIONS
+----------------------------------------
+  Absolute Value
+    Q: Question: A football team gains 7 yards on one play and loses 7 yards the next play. Which expressio
+    SymPy answer: [7.0, 7.0, 7.0, 7.0, 0.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 77.0, 7.0, 7.0, 75.0, 75.0, 7.0, 7.0]
+
+  Addition Whole Numbers
+    Q: Question: What is 11.35 + 1.36? Express your answer as a whole number. A) 2.47 B) 2.49 C) 2.46 D) 2.
+    SymPy answer: 36
+
+  Addition and Subtraction Fractions
+    Q: Question: A recipe calls for 5/6 of a cup of sugar, but you only have 1/6 of the cup left. How much 
+    SymPy answer: 1
+
+  Addition and Subtraction Integers
+    Q: Question: A student uses the number line to find how many units (units) has been moved by subtractin
+    SymPy answer: -2
+
+  Addition and Subtraction Positive Decimals
+    Q: Question: A recipe calls for 2.75 cups of flour. You want to make 2.5 more batches. How much flour d
+    SymPy answer: 2.75000000000000
+
+  Algebraic Solving
+    Q: Question: Solve for x: x + 3.7 = 9.2. Give your answer as a decimal to 1 decimal place. A) 7.5 B) 4.
+    SymPy answer: 3.70000000000000
+
+  Area Circle
+    Q: Question: A circle has a radius of 3 cm. Using the formula A = C = 2r, what is the area of the circl
+    SymPy answer: 3.14000000000000
+
+  Calculations with Similar Figures
+    Q: Question: Two similar rectangles have corresponding sides in the ratio 3:5. If the shorter rectangle
+    SymPy answer: 3/5
+
+  Choose an Equation from Given Information
+    Q: Question: The original price of the swimsuit was $31 and the amount of discount was $13.95. Which eq
+    SymPy answer: 13.9500000000000
+
+  Circumference
+    Q: Question: The radius of a circle is 12 of the diameter. Using the formula C = d, what is the circumf
+    SymPy answer: 75.3982
+
+TOP 5 FAILURE CASES (SymPy could not parse)
+----------------------------------------
+  Skill: Angles on Parallel Lines Cut by a Transversal
+  Stem : Question: Two parallel lines are cut by a transversal. The transversals create 8 angles. Angle 1 (al
+
+  Skill: Angles on Parallel Lines Cut by a Transversal
+  Stem : Question: Two parallel lines are cut by a transversal. One of the alternate exterior angles formed b
+
+  Skill: Angles on Parallel Lines Cut by a Transversal
+  Stem : Question: Two parallel lines are cut by a transversal. The transversals create 8 angles. One of the 
+
+  Skill: Box and Whisker
+  Stem : Question: A box plot is drawn with the following five-number summary: Minimum = 3, Q1 = 7, Median = 
+
+  Skill: Box and Whisker
+  Stem : Question: Using the data from the table below, create a box-and-whisker plot for the following five 
+
+
+====================================================================

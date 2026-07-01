@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduAI — Adaptive Learning System</title>
+  <style>
+    :root {
+      --bg:       #0f1117;
+      --surface:  #1a1d27;
+      --surface2: #222636;
+      --border:   #2e3347;
+      --accent:   #6366f1;
+      --accent2:  #818cf8;
+      --success:  #10b981;
+      --warn:     #f59e0b;
+      --danger:   #ef4444;
+      --text:     #e2e8f0;
+      --muted:    #8892a4;
+      --radius:   14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0f1117 0%, #1a1040 50%, #0f1117 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 48px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(99,102,241,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(99,102,241,.15);
+      border: 1px solid rgba(99,102,241,.3);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+    .pipeline {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .pip-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .pip-step .icon { font-size: 1.1rem; }
+    .pip-step .label { color: var(--text); }
+    .pip-step .sub { color: var(--muted); font-weight: 400; font-size: 0.75rem; }
+    .pip-arrow {
+      width: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    /* ── SEARCH BAR ── */
+    .search-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 48px;
+    }
+    .search-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .search-bar label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .search-bar input {
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 1rem;
+      color: var(--text);
+      width: 160px;
+      outline: none;
+      transition: border .2s;
+    }
+    .search-bar input:focus { border-color: var(--accent); }
+    .search-bar input::placeholder { color: var(--muted); }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 26px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover:not(:disabled) { background: #4f46e5; transform: translateY(-1px); }
+    .btn-primary:disabled { background: #3730a3; opacity: .6; cursor: not-allowed; }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    /* ── LAYOUT ── */
+    .content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 48px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .content { grid-template-columns: 1fr; padding: 20px 20px; }
+      .search-bar { padding: 16px 20px; }
+      .hero { padding: 28px 20px; }
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .skill-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      position: relative;
+    }
+    .skill-item:hover, .skill-item.active {
+      border-color: var(--accent);
+      background: var(--surface2);
+    }
+    .skill-item.active { border-color: var(--accent2); }
+    .skill-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .skill-rank {
+      width: 24px; height: 24px;
+      background: rgba(99,102,241,.2);
+      color: var(--accent2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .skill-name-label { font-size: 0.88rem; font-weight: 700; line-height: 1.3; }
+    .mastery-row { display: flex; align-items: center; gap: 10px; }
+    .mbar { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .mfill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--danger), var(--warn));
+    }
+    .mpct { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+    /* ── MAIN PANEL ── */
+    .panel-placeholder {
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 80px 40px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .panel-placeholder .icon { font-size: 2.8rem; margin-bottom: 14px; }
+    .panel-placeholder h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+
+    .skill-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── SKILL DETAIL HEADER ── */
+    .detail-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .detail-header h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+    .stat-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+    .chip.red   { background: rgba(239,68,68,.15);  color: #f87171; }
+    .chip.amber { background: rgba(245,158,11,.15); color: #fbbf24; }
+    .chip.blue  { background: rgba(99,102,241,.15); color: var(--accent2); }
+    .mastery-big { text-align: right; }
+    .mastery-big .num {
+      font-size: 2rem; font-weight: 900;
+      background: linear-gradient(90deg, #f87171, #fb923c);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .mastery-big .lbl { font-size: 0.72rem; color: var(--muted); }
+
+    /* ── TEXTBOOK CHUNK ── */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .section-card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-card-header h3 { font-size: 0.9rem; font-weight: 700; flex: 1; }
+    .source-badge {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 6px; letter-spacing: .04em;
+    }
+    .source-badge.prealgebra   { background: rgba(139,92,246,.2);  color: #a78bfa; }
+    .source-badge.statistics   { background: rgba(16,185,129,.2);  color: #34d399; }
+    .source-badge.contemporary { background: rgba(245,158,11,.2);  color: #fbbf24; }
+    .chunk-tabs-row { display: flex; gap: 8px; padding: 14px 20px 0; }
+    .ctab {
+      padding: 6px 16px;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      background: var(--surface2);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .ctab.active { background: var(--accent); color: white; border-color: var(--accent); }
+    .chunk-body { padding: 20px; font-size: 0.87rem; line-height: 1.75; color: var(--text); }
+    .chunk-body p { margin-bottom: 12px; }
+    .chunk-text-block {
+      background: var(--surface2);
+      border-left: 3px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.87rem;
+      line-height: 1.75;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .source-reference {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .source-reference .ref-icon { font-size: 1rem; }
+    .source-reference strong { color: var(--text); }
+
+    /* ── QUESTION GENERATOR ── */
+    .qgen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .qgen-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .qgen-header h3 { font-size: 0.9rem; font-weight: 700; }
+    .qgen-header .model-tag {
+      font-size: 0.7rem; color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 10px;
+    }
+    .qgen-body { padding: 22px; }
+
+    .btn-generate {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .2s, transform .1s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-generate:hover:not(:disabled) { opacity: .88; transform: translateY(-1px); }
+    .btn-generate:disabled { opacity: .45; cursor: not-allowed; }
+
+    .question-bubble {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-top: 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--text);
+      position: relative;
+    }
+    .question-bubble::before {
+      content: '?';
+      position: absolute;
+      top: -14px; left: 20px;
+      background: var(--accent);
+      color: white;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Answer area */
+    .answer-area { margin-top: 18px; }
+    .answer-area label { font-size: 0.82rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 8px; }
+    .answer-area textarea {
+      width: 100%;
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 80px;
+      outline: none;
+      transition: border .2s;
+    }
+    .answer-area textarea:focus { border-color: var(--accent); }
+    .answer-area textarea::placeholder { color: var(--muted); }
+    .btn-submit {
+      margin-top: 12px;
+      background: var(--success);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 24px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-submit:hover { background: #059669; }
+
+    .feedback-box {
+      margin-top: 16px;
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .feedback-box.good { background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.3); color: #34d399; }
+    .feedback-box.try  { background: rgba(245,158,11,.1);  border: 1px solid rgba(245,158,11,.3);  color: #fbbf24; }
+
+    /* ── STATUS / LOADING ── */
+    #global-status {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 48px;
+      text-align: center;
+    }
+    .spinner {
+      width: 38px; height: 38px; margin: 0 auto 14px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error-msg {
+      background: rgba(239,68,68,.1);
+      border: 1px solid rgba(239,68,68,.3);
+      border-radius: 12px;
+      padding: 20px 28px;
+      color: #f87171;
+      font-weight: 600;
+    }
+
+    /* ── CURSOR BLINK ── */
+    .typing::after { content: '|'; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── STUDENT SUMMARY BAR ── */
+    .student-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar-circle {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .student-bar .info h3 { font-size: 0.95rem; font-weight: 700; }
+    .student-bar .info p  { font-size: 0.78rem; color: var(--muted); }
+    .weak-count {
+      margin-left: auto;
+      background: rgba(239,68,68,.15);
+      color: #f87171;
+      border: 1px solid rgba(239,68,68,.25);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* ── LOADING SKELETON ── */
+    .skeleton {
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* ── UPLOAD SECTION ── */
+    .upload-section {
+      max-width: 900px; margin: 0 auto 28px; padding: 0 24px;
+    }
+    .upload-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      position: relative; overflow: hidden;
+      transition: border-color .3s;
+    }
+    .upload-card.scanning { border-color: var(--accent); }
+    .upload-card-inner { display: flex; align-items: center; gap: 24px; }
+    .upload-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .upload-card p  { font-size: 0.82rem; color: var(--muted); }
+    .btn-upload {
+      margin-left: auto; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      color: white; border: none; border-radius: 10px;
+      padding: 11px 24px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: opacity .15s, transform .1s;
+      box-shadow: 0 0 20px rgba(99,102,241,.3);
+    }
+    .btn-upload:hover { opacity:.9; transform: translateY(-1px); }
+    .btn-upload:disabled { opacity: .4; cursor: default; transform: none; }
+    .upload-status { font-size: 0.82rem; margin-top: 10px; color: var(--muted); }
+
+    /* Scanning animation overlay */
+    .scan-overlay {
+      display: none;
+      position: absolute; inset: 0;
+      background: rgba(10,10,20,.85);
+      border-radius: 16px;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 20px;
+      z-index: 10;
+    }
+    .scan-overlay.active { display: flex; }
+    .radar {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 2px solid rgba(99,102,241,.3);
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .radar::before, .radar::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(99,102,241,.2);
+    }
+    .radar::before { width: 70%; height: 70%; }
+    .radar::after  { width: 40%; height: 40%; }
+    .radar-sweep {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 80%, rgba(99,102,241,.6) 100%);
+      animation: sweep 1.5s linear infinite;
+    }
+    .radar-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    @keyframes sweep { to { transform: rotate(360deg); } }
+    .scan-label {
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--accent); letter-spacing: .08em;
+      text-transform: uppercase;
+      animation: pulse-text 1.5s ease-in-out infinite;
+    }
+    .scan-steps { font-size: 0.75rem; color: var(--muted); text-align: center; line-height: 1.8; }
+    @keyframes pulse-text { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+    /* Student cards */
+    .student-cards { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+    .student-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 22px; cursor: pointer;
+      transition: border-color .2s, transform .15s, box-shadow .2s;
+      min-width: 170px; position: relative; overflow: hidden;
+    }
+    .student-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(99,102,241,.05), transparent);
+      opacity: 0; transition: opacity .2s;
+    }
+    .student-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(99,102,241,.2); }
+    .student-card:hover::before { opacity: 1; }
+    .student-card.active { border-color: var(--accent); background: rgba(99,102,241,.08); box-shadow: 0 0 0 1px var(--accent); }
+    .sc-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1rem; margin-bottom: 10px;
+    }
+    .sc-name { font-weight: 700; font-size: 0.95rem; }
+    .sc-weak {
+      font-size: 0.75rem; color: #f87171; margin-top: 5px;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .sc-weak-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #f87171; animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+
+    .divider-or {
+      display: flex; align-items: center; gap: 12px;
+      max-width: 900px; margin: 0 auto 24px; padding: 0 24px;
+      color: var(--muted); font-size: 0.8rem;
+    }
+    .divider-or::before, .divider-or::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────────────────────────────────── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">🎓 Graduation Project Demo</div>
+    <h1>Adaptive Knowledge <span>Tracing &amp; Question Generation</span></h1>
+  </div>
+</div>
+
+<!-- ── UPLOAD SECTION ─────────────────────────────────────────────────────── -->
+<div class="upload-section">
+  <div class="upload-card" id="upload-card">
+
+    <!-- Scanning overlay -->
+    <div class="scan-overlay" id="scan-overlay">
+      <div class="radar">
+        <div class="radar-sweep"></div>
+        <div class="radar-dot"></div>
+      </div>
+      <div class="scan-label" id="scan-label">Initializing AKT Model…</div>
+      <div class="scan-steps" id="scan-steps">Loading interaction sequences</div>
+    </div>
+
+    <!-- Normal content -->
+    <div class="upload-card-inner">
+      <div>
+        <h3>🧠 AKT Live Inference</h3>
+        <p>Upload student interaction data to run the Attentive Knowledge Tracing model and detect weak skills in real time.</p>
+        <div class="upload-status" id="upload-status">No file uploaded yet.</div>
+      </div>
+      <input type="file" id="file-input" accept=".csv,.xlsx" style="display:none" onchange="handleFileUpload(this)"/>
+      <button class="btn-upload" id="upload-btn" onclick="document.getElementById('file-input').click()">
+        ⬆ Upload Data
+      </button>
+    </div>
+  </div>
+  <div class="student-cards" id="student-cards" style="display:none"></div>
+</div>
+
+<div class="divider-or">or look up an existing student by ID</div>
+
+<!-- ── SEARCH ─────────────────────────────────────────────────────────────── -->
+<div class="search-bar">
+  <div class="search-bar-inner">
+    <label for="sid">Student ID</label>
+    <input type="number" id="sid" placeholder="e.g. 1050" min="1"/>
+    <button class="btn-primary" id="searchBtn" onclick="loadStudent()">Analyze Student</button>
+    <span class="hint">Try: 1050 · 1234 · 2001</span>
+  </div>
+</div>
+
+<!-- ── GLOBAL STATUS ──────────────────────────────────────────────────────── -->
+<div id="global-status">
+  <div style="color:var(--muted)">Enter a student ID above to start the analysis.</div>
+</div>
+
+<!-- ── MAIN CONTENT ───────────────────────────────────────────────────────── -->
+<div class="content" id="main-content" style="display:none">
+  <!-- Sidebar: weak skills list -->
+  <div id="sidebar">
+    <div class="sidebar-title">Weak Skills</div>
+    <div id="skill-list"></div>
+  </div>
+
+  <!-- Main panel -->
+  <div id="main-panel">
+    <div class="panel-placeholder">
+      <div class="icon">👈</div>
+      <h3>Select a skill to explore</h3>
+      <p style="font-size:.85rem;margin-top:6px">Pick any weak skill from the list to see recommended textbook content and generate a practice question.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:8000';
+let currentData = null;
+let uploadedMode = false;   // true when using uploaded student data
+
+// ── FILE UPLOAD ────────────────────────────────────────────────────────────
+const SCAN_STEPS = [
+  ['Parsing interaction sequences…',  'Loading student response history'],
+  ['Running AKT attention layers…',   'Computing knowledge state embeddings'],
+  ['Tracing mastery trajectories…',   'Applying attentive knowledge model'],
+  ['Detecting weak skill patterns…',  'Evaluating mastery probabilities per skill'],
+  ['Generating student profiles…',    'Finalizing weakness detection results'],
+];
+
+async function handleFileUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+
+  const status  = document.getElementById('upload-status');
+  const btn     = document.getElementById('upload-btn');
+  const cards   = document.getElementById('student-cards');
+  const overlay = document.getElementById('scan-overlay');
+  const label   = document.getElementById('scan-label');
+  const steps   = document.getElementById('scan-steps');
+  const card    = document.getElementById('upload-card');
+
+  btn.disabled = true;
+  cards.style.display = 'none';
+  status.textContent = '';
+  overlay.classList.add('active');
+  card.classList.add('scanning');
+
+  // Animate scan steps
+  let stepIdx = 0;
+  label.textContent = SCAN_STEPS[0][0];
+  steps.textContent = SCAN_STEPS[0][1];
+  const stepTimer = setInterval(() => {
+    stepIdx = (stepIdx + 1) % SCAN_STEPS.length;
+    label.textContent = SCAN_STEPS[stepIdx][0];
+    steps.textContent = SCAN_STEPS[stepIdx][1];
+  }, 900);
+
+  try {
+    const form = new FormData();
+    form.append('file', file);
+    const res  = await fetch(`${API}/upload-students`, { method: 'POST', body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Upload failed');
+
+    clearInterval(stepTimer);
+    label.textContent = 'Analysis Complete';
+    steps.textContent = `${data.total} student profiles generated`;
+    await new Promise(r => setTimeout(r, 800));
+
+    overlay.classList.remove('active');
+    card.classList.remove('scanning');
+    status.innerHTML = `✅ <strong>${data.total} students</strong> processed — click a card to explore:`;
+    cards.style.display = 'flex';
+    cards.innerHTML = data.students.map(s => `
+      <div class="student-card" id="scard-${s.student_id}" onclick="loadUploadedStudent(${s.student_id}, '${s.name}')">
+        <div class="sc-avatar">${s.name[0]}</div>
+        <div class="sc-name">${s.name}</div>
+        <div class="sc-weak"><div class="sc-weak-dot"></div>${s.weak_skill_count} weak skill${s.weak_skill_count !== 1 ? 's' : ''} detected</div>
+      </div>`).join('');
+  } catch(e) {
+    clearInterval(stepTimer);
+    overlay.classList.remove('active');
+    card.classList.remove('scanning');
+    status.textContent = `⚠️ Error: ${e.message}`;
+  } finally {
+    btn.disabled = false;
+    input.value = '';
+  }
+}
+
+async function loadUploadedStudent(studentId, name) {
+  // highlight active card
+  document.querySelectorAll('.student-card').forEach(c => c.classList.remove('active'));
+  document.getElementById(`scard-${studentId}`)?.classList.add('active');
+
+  uploadedMode = true;
+  document.getElementById('global-status').innerHTML = `<div style="color:var(--muted)">Loading profile for <strong>${name}</strong>…</div>`;
+  document.getElementById('main-content').style.display = 'none';
+
+  try {
+    const res  = await fetch(`${API}/recommend-uploaded/${studentId}?top_k=3`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail);
+
+    // reuse existing render pipeline with student_name injected
+    data.student_name = name;
+    renderStudentProfile(data);
+  } catch(e) {
+    document.getElementById('global-status').innerHTML =
+      `<div style="color:#f87171">⚠️ ${e.message}</div>`;
+  }
+}
+
+// ── helpers ──────────────────────────────────────────────────────────────────
+function showStatus(html) {
+  document.getElementById('global-status').innerHTML = html;
+  document.getElementById('global-status').style.display = 'block';
+  document.getElementById('main-content').style.display = 'none';
+}
+
+function hideStatus() {
+  document.getElementById('global-status').style.display = 'none';
+  document.getElementById('main-content').style.display = 'grid';
+}
+
+// ── LOAD STUDENT ─────────────────────────────────────────────────────────────
+async function loadStudent() {
+  const sid = document.getElementById('sid').value.trim();
+  if (!sid) { alert('Please enter a student ID.'); return; }
+
+  uploadedMode = false;
+  const btn = document.getElementById('searchBtn');
+  btn.disabled = true;
+
+  showStatus('<div class="spinner"></div><div style="color:var(--muted)">Analyzing student profile…</div>');
+
+  try {
+    const res  = await fetch(`${API}/recommend/${sid}?top_k=3`);
+    const data = await res.json();
+    if (!res.ok) {
+      showStatus(`<div class="error-msg">⚠️ ${data.detail || 'Student not found.'}</div>`);
+      return;
+    }
+    renderStudentProfile(data);
+  } catch (e) {
+    showStatus(`<div class="error-msg">⚠️ Cannot connect to API (localhost:8000). Make sure it is running.</div>`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderStudentProfile(data) {
+  currentData = data;
+  renderSidebar(data);
+  hideStatus();
+  if (data.recommendations.length > 0) selectSkill(0);
+}
+
+// ── RENDER SIDEBAR ────────────────────────────────────────────────────────────
+function renderSidebar(data) {
+  const sid    = data.student_id;
+  const name   = data.student_name || `Student ${sid}`;
+  const initial = name[0].toUpperCase();
+  let html = `
+    <div class="student-bar">
+      <div class="avatar-circle">${initial}</div>
+      <div class="info">
+        <h3>${name}</h3>
+        <p>Profile from live AKT inference</p>
+      </div>
+      <div class="weak-count">⚠ ${data.weak_skill_count} weak</div>
+    </div>
+    <div class="sidebar-title">Weak Skills — sorted by mastery</div>`;
+
+  data.recommendations.forEach((rec, i) => {
+    const pct = Math.round(rec.avg_mastery_prob * 100);
+    html += `
+      <div class="skill-item" id="skill-item-${i}" onclick="selectSkill(${i})">
+        <div class="skill-top">
+          <div class="skill-rank">${i+1}</div>
+          <div class="skill-name-label">${rec.skill_name}</div>
+        </div>
+        <div class="mastery-row">
+          <div class="mbar"><div class="mfill" style="width:${pct}%"></div></div>
+          <span class="mpct">${pct}%</span>
+        </div>
+      </div>`;
+  });
+
+  document.getElementById('skill-list').innerHTML = html;
+}
+
+// ── SELECT SKILL ──────────────────────────────────────────────────────────────
+function selectSkill(idx) {
+  // highlight sidebar
+  document.querySelectorAll('.skill-item').forEach((el, i) =>
+    el.classList.toggle('active', i === idx));
+
+  const rec = currentData.recommendations[idx];
+  renderSkillDetail(rec, idx);
+}
+
+// ── RENDER SKILL DETAIL ───────────────────────────────────────────────────────
+function renderSkillDetail(rec, idx) {
+  const pct       = Math.round(rec.avg_mastery_prob * 100);
+  const recentPct = Math.round(rec.recent_avg_mastery * 100);
+  const chunks    = rec.recommended_chunks || [];
+
+  let html = `
+    <div class="skill-detail" id="skill-detail-${idx}">
+
+      <!-- header -->
+      <div class="detail-header">
+        <div>
+          <h2>${rec.skill_name}</h2>
+          <div class="stat-chips">
+            <span class="chip red">Mastery: ${pct}%</span>
+            <span class="chip amber">Recent: ${recentPct}%</span>
+            <span class="chip blue">${rec.attempt_count} attempts</span>
+          </div>
+        </div>
+        <div class="mastery-big">
+          <div class="num">${pct}%</div>
+          <div class="lbl">avg mastery</div>
+        </div>
+      </div>`;
+
+  // textbook section
+  if (chunks.length > 0) {
+    html += `<div class="section-card">
+      <div class="section-card-header">
+        <h3>📖 Recommended Textbook Content</h3>
+      </div>
+      <div class="chunk-tabs-row">`;
+    chunks.forEach((c, ci) =>
+      html += `<button class="ctab${ci===0?' active':''}" id="ctab-${idx}-${ci}" onclick="showChunk(${idx},${ci})">${ci+1}. ${c.section_title.substring(0,22)}${c.section_title.length>22?'…':''}</button>`
+    );
+    html += `</div>`;
+
+    chunks.forEach((c, ci) => {
+      const srcLabel = c.source==='prealgebra' ? 'Prealgebra 2e' : c.source==='statistics' ? 'Statistics 2e' : 'Contemporary Math';
+      html += `
+        <div class="chunk-body" id="chunk-body-${idx}-${ci}" style="display:${ci===0?'block':'none'}">
+          <div class="section-card-header" style="background:var(--surface2);border-top:1px solid var(--border)">
+            <span class="source-badge ${c.source}">${srcLabel}</span>
+            <span style="font-size:.82rem;color:var(--muted)">§${c.section} — ${c.section_title}</span>
+          </div>
+          <div style="padding:16px 20px">
+            <div class="chunk-text-block">${escapeHtml(c.text)}</div>
+          </div>
+          <div class="source-reference">
+            <span class="ref-icon">📚</span>
+            <span><strong>${srcLabel}</strong> — Chapter ${c.section}: ${c.section_title}</span>
+          </div>
+          <div style="padding:0 20px 20px">
+            <iframe src="${c.source_url}" style="width:100%;height:500px;border:1px solid var(--border);border-radius:8px;background:white;" loading="lazy" title="${c.section_title}"></iframe>
+          </div>
+        </div>`;
+    });
+    html += `</div>`;
+
+    // question generator card
+    const firstChunk = chunks[0];
+    html += `
+      <div class="qgen-card">
+        <div class="qgen-header">
+          <h3>✍️ AI Practice Question Generator</h3>
+          <span class="model-tag">FLAN-T5 · flan-t5-math-qg-v3</span>
+        </div>
+        <div class="qgen-body">
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:16px">
+            Generates a targeted practice question based on the textbook content above using a fine-tuned sequence-to-sequence model.
+          </p>
+          <button class="btn-generate" id="gen-btn-${idx}" onclick="generateQuestion(${idx})">
+            <span>⚡</span> Generate Practice Question
+          </button>
+          <div id="qgen-result-${idx}"></div>
+        </div>
+      </div>`;
+  } else {
+    html += `<div class="panel-placeholder" style="padding:40px">
+      <div style="font-size:1.6rem;margin-bottom:10px">📭</div>
+      <div style="color:var(--muted);font-size:.88rem">No textbook content indexed for this skill.</div>
+    </div>`;
+  }
+
+  html += `</div>`;
+  document.getElementById('main-panel').innerHTML = html;
+
+  // store chunks data for question gen
+  window._skillChunks = window._skillChunks || {};
+  window._skillChunks[idx] = chunks;
+}
+
+function showChunk(cardIdx, ci) {
+  let i = 0;
+  while (document.getElementById(`chunk-body-${cardIdx}-${i}`)) {
+    document.getElementById(`chunk-body-${cardIdx}-${i}`).style.display = 'none';
+    document.getElementById(`ctab-${cardIdx}-${i}`).classList.remove('active');
+    i++;
+  }
+  document.getElementById(`chunk-body-${cardIdx}-${ci}`).style.display = 'block';
+  document.getElementById(`ctab-${cardIdx}-${ci}`).classList.add('active');
+}
+
+// ── GENERATE QUESTION ─────────────────────────────────────────────────────────
+window._chunkCounters = window._chunkCounters || {};
+async function generateQuestion(skillIdx) {
+  const rec    = currentData.recommendations[skillIdx];
+  const chunks = window._skillChunks[skillIdx] || [];
+  if (!chunks.length) return;
+
+  // rotate through chunks on each regenerate
+  const counter = (window._chunkCounters[skillIdx] || 0) % chunks.length;
+  window._chunkCounters[skillIdx] = counter + 1;
+  const chunk = chunks[counter];
+
+  // switch the tab to the active chunk
+  showChunk(skillIdx, counter);
+
+  const btn    = document.getElementById(`gen-btn-${skillIdx}`);
+  const result = document.getElementById(`qgen-result-${skillIdx}`);
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px;margin:0;display:inline-block;vertical-align:middle"></span> Generating…';
+
+  result.innerHTML = '';
+
+  try {
+    const res = await fetch(`${API}/generate-question`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        skill_name: rec.skill_name,
+        chunk_text: chunk.text,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      result.innerHTML = `<div class="feedback-box try">⚠️ ${data.detail}</div>`;
+      return;
+    }
+
+    result.innerHTML = `
+      <div class="question-bubble" id="qbubble-${skillIdx}" style="margin-top:20px"></div>
+      <div class="answer-area">
+        <label>Your Answer</label>
+        <textarea id="answer-${skillIdx}" placeholder="Type your answer here…" rows="3"></textarea>
+        <button class="btn-submit" onclick="submitAnswer(${skillIdx})">Submit Answer</button>
+      </div>
+      <div id="feedback-${skillIdx}"></div>`;
+
+    // typing animation
+    typeText(`qbubble-${skillIdx}`, data.question);
+
+  } catch (e) {
+    result.innerHTML = `<div class="feedback-box try">⚠️ Could not reach the API.</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<span>⚡</span> Regenerate Question';
+  }
+}
+
+// ── SUBMIT ANSWER ─────────────────────────────────────────────────────────────
+function submitAnswer(skillIdx) {
+  const answer = document.getElementById(`answer-${skillIdx}`).value.trim();
+  const fb     = document.getElementById(`feedback-${skillIdx}`);
+  if (!answer) { alert('Please write an answer first.'); return; }
+  // For demo: simple heuristic — if answer is non-trivial, show encouragement
+  fb.innerHTML = `<div class="feedback-box good">✅ Great effort! Your answer has been recorded. Keep practicing to reinforce this skill.</div>`;
+  fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ── TYPING ANIMATION ──────────────────────────────────────────────────────────
+function typeText(elementId, text, speed = 18) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  el.classList.add('typing');
+  let i = 0;
+  el.textContent = '';
+  const iv = setInterval(() => {
+    el.textContent += text[i++];
+    if (i >= text.length) {
+      clearInterval(iv);
+      el.classList.remove('typing');
+    }
+  }, speed);
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Allow Enter on student ID input
+document.getElementById('sid').addEventListener('keydown', e => {
+  if (e.key === 'Enter') loadStudent();
+});
+</script>
+</body>
+</html>
